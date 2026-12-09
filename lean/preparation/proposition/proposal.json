@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field size $p$ is prime and $n$ is any nonnegative integer. Coordinates are numbered from $0$ to $n-1$. At $n=0$ the flag family is the empty partition and the sum is empty.",
+      "id": "prime-field-and-indices",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime] (n : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An affine partition of $V\\setminus\\{0\\}$ is a finite family $\\mathcal K$ of nonempty affine subspaces of $V$ that are pairwise disjoint and whose union is $V\\setminus\\{0\\}$.",
+      "id": "affine-partition",
+      "lean_fragment": "(∀ k ∈ parts, (k : Set (Fin n → ZMod p)).Nonempty) ∧\n  (∀ k ∈ parts, ∀ l ∈ parts, k ≠ l →\n    Disjoint (k : Set (Fin n → ZMod p)) (l : Set (Fin n → ZMod p))) ∧\n  ∀ v : Fin n → ZMod p, v ≠ 0 ↔ ∃ k ∈ parts, v ∈ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its score is $Q(\\mathcal K)=\\sum_{K\\in\\mathcal K}|K|^2$.",
+      "id": "squared-cardinality",
+      "lean_fragment": "(parts : Finset (AffineSubspace (ZMod p) (Fin n → ZMod p))) : ℕ :=\n  ∑ k ∈ parts, Nat.card k ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le i<n$ and $x\\in\\mathbb F_p\\setminus\\{0\\}$, let $K_{i,x}=\\{v\\in V: v_j=0\\ \\text{for all }0\\le j<i,\\ v_i=x\\}$. Write $\\mathcal K_{\\mathrm{flag}}$ for the family of these cells.",
+      "id": "first-nonzero-cell-family",
+      "lean_fragment": "carrier := {v | (∀ j < i, v j = 0) ∧ v i = x}\n  smul_vsub_vadd_mem' c a b d ha hb hd := by\n    constructor\n    · intro j hj\n      change c * (a j - b j) + d j = 0\n      rw [ha.1 j hj, hb.1 j hj, hd.1 j hj]\n      simp\n    · change c * (a i - b i) + d i = x\n      rw [ha.2, hb.2, hd.2]\n      simp\n\n/-- All flag cells with nonzero distinguished coordinate. -/\nnoncomputable def HeimendahlHeinrichGrossFlag.flagPartition (p n : ℕ) [Fact p.Prime] :\n    Finset (AffineSubspace (ZMod p) (Fin n → ZMod p)) := by\n  classical\n  exact Finset.univ.image\n    (fun a : Fin n × {x : ZMod p // x ≠ 0} => HeimendahlHeinrichGrossFlag.flagCell p n a.1 a.2.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\mathcal K_{\\mathrm{flag}}$ is an affine partition of $V\\setminus\\{0\\}$",
+      "id": "flag-is-affine-partition",
+      "lean_fragment": "HeimendahlHeinrichGrossFlag.isAffinePartition p n (HeimendahlHeinrichGrossFlag.flagPartition p n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$Q(\\mathcal K)\\le Q(\\mathcal K_{\\mathrm{flag}})=\\sum_{k=0}^{n-1}(p-1)p^{2k}.$$",
+      "id": "flag-attains-stated-value",
+      "lean_fragment": "def HeimendahlHeinrichGrossFlag.flagValue (p n : ℕ) : ℕ := ∑ k ∈ Finset.range n, (p - 1) * p ^ (2 * k)\n\n/-- The flag partition attains the maximum over every affine partition of the punctured space. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime] (n : ℕ),\n    HeimendahlHeinrichGrossFlag.isAffinePartition p n (HeimendahlHeinrichGrossFlag.flagPartition p n) ∧\n    HeimendahlHeinrichGrossFlag.sqSum (HeimendahlHeinrichGrossFlag.flagPartition p n) = HeimendahlHeinrichGrossFlag.flagValue p n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every affine partition $\\mathcal K$ of $V\\setminus\\{0\\}$,\n\n$$Q(\\mathcal K)\\le Q(\\mathcal K_{\\mathrm{flag}})=\\sum_{k=0}^{n-1}(p-1)p^{2k}.$$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ parts, HeimendahlHeinrichGrossFlag.isAffinePartition p n parts → HeimendahlHeinrichGrossFlag.sqSum parts ≤ HeimendahlHeinrichGrossFlag.flagValue p n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d9e64e5754fe251d730b494f41555a79a321611",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states that the coordinate flag is an affine partition, computes its score as the finite sum in Eq. (57), and bounds the score of every affine partition by that value.",
+      "credit": "Arne Heimendahl, Markus Heinrich and David Gross proposed the coordinate measurement conjecture in Remark 4 of arXiv:2011.11651v3. The fixed TrureTuring declaration proves the archived combinatorial scope.",
+      "motivation": "Equation (55) bounds a stabiliser overlap using the sum of squared sizes of the affine parts. The coordinate measurement of Remark 4 gives a concrete candidate maximizer for that sum.",
+      "statement": "Let $V=\\mathbb F_p^n$. An affine partition of $V\\setminus\\{0\\}$ is a finite family $\\mathcal K$ of nonempty affine subspaces of $V$ that are pairwise disjoint and whose union is $V\\setminus\\{0\\}$. Its score is $Q(\\mathcal K)=\\sum_{K\\in\\mathcal K}|K|^2$.\n\nFor $0\\le i<n$ and $x\\in\\mathbb F_p\\setminus\\{0\\}$, let $K_{i,x}=\\{v\\in V: v_j=0\\ \\text{for all }0\\le j<i,\\ v_i=x\\}$. Write $\\mathcal K_{\\mathrm{flag}}$ for the family of these cells.\n\nProve that $\\mathcal K_{\\mathrm{flag}}$ is an affine partition of $V\\setminus\\{0\\}$ and that for every affine partition $\\mathcal K$ of $V\\setminus\\{0\\}$,\n\n$$Q(\\mathcal K)\\le Q(\\mathcal K_{\\mathrm{flag}})=\\sum_{k=0}^{n-1}(p-1)p^{2k}.$$",
+      "title": "Heimendahl–Heinrich–Gross Remark 4 conjecture on affine flag partitions"
+    },
+    "zh": {
+      "contribution": "冻结命题断言旗标块族构成仿射分划，得分等于式 (57) 的有限和，且任意仿射分划的得分至多为该值。自然维数包含零维空分划。",
+      "credit": "Arne Heimendahl、Markus Heinrich 和 David Gross 在 arXiv:2011.11651v3 的 Remark 4 提出测量最优性猜想。固定的 TrureTuring 声明证明档案所定的组合命题。",
+      "motivation": "论文式 (55) 用仿射块大小的平方和控制稳定子态的重叠量。Remark 4 的逐坐标测量给出了使这个分子达到最大值的候选分划。",
+      "statement": "令 $V=\\mathbb F_p^n$。$V\\setminus\\{0\\}$ 的仿射分划是由 $V$ 的非空仿射子空间组成的有限族 $\\mathcal K$，各部分两两不交，且并集恰为 $V\\setminus\\{0\\}$。定义平方和 $Q(\\mathcal K)=\\sum_{K\\in\\mathcal K}|K|^2$。\n\n对 $0\\le i<n$ 和 $x\\in\\mathbb F_p\\setminus\\{0\\}$，令 $K_{i,x}=\\{v\\in V: v_j=0\\ \\text{对所有 }0\\le j<i,\\ v_i=x\\}$。将这些块组成的族记为 $\\mathcal K_{\\mathrm{flag}}$。\n\n证明 $\\mathcal K_{\\mathrm{flag}}$ 是 $V\\setminus\\{0\\}$ 的仿射分划，且对 $V\\setminus\\{0\\}$ 的任意仿射分划 $\\mathcal K$ 都有\n\n$$Q(\\mathcal K)\\le Q(\\mathcal K_{\\mathrm{flag}})=\\sum_{k=0}^{n-1}(p-1)p^{2k}.$$",
+      "title": "Heimendahl–Heinrich–Gross 关于仿射旗标分划的 Remark 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192204-76D0-HeimendahlHeinrichGrossAffineFlagMaximum",
+  "review_scope": {
+    "boundary_cases": "With no coordinates there is a unique zero vector and the punctured space is empty. Both the family of flag cells and the sum are empty. At n = 1 all flag cells have one element.",
+    "correspondence": {
+      "conclusion": "The three Lean obligations assert validity of the flag family, equality of its score with the finite sum, and the upper bound for every valid affine partition.",
+      "correspondence": "The least nonzero coordinate implements the measured nonzero outcome. With zero-based i there are n−1−i free coordinates, in agreement with the finite sum in Eq. (57). The inequality to flagValue is equivalent to the displayed inequality to the flag score by the attained equality.",
+      "definitions": "The target represents the prime-field space as Fin n → ZMod p, the sets as affine subspace carriers, and the family as a Finset. The score sums squares of carrier cardinalities.",
+      "hypotheses": "Primality, a natural dimension and the nonempty, pairwise disjoint, exact covering conditions match the frozen assumptions. The selected family is indexed by a coordinate and a nonzero element.",
+      "reviewer": "site-review-WRnxjyU03-18_77gPKX_AokE9qIil2F5U1Tve3TT-xw",
+      "scope": "The archive quantifies over all affine partitions, so its bound applies in particular to the tree-structured subclass described in Remark 3. The zero-dimensional empty case is combinatorial. The paper’s normalized overlap is used for positive dimension.",
+      "source_statement": "The frozen README asks for the flag partition, its exact squared-cardinality score and a universal upper bound. Its source is Remark 4 after Eq. (55), including the measurement procedure and the finite sum of Eq. (57)."
+    },
+    "dependencies": "The frozen target imports Mathlib affine subspaces, finite field finiteness and ZMod. Paper provenance is checked against §II A, Lemma 10 and Remarks 3–4. The proof reference is the fixed TrureTuring result with the same claim.",
+    "domains": "Every natural prime p and natural dimension n are included. Fin n provides a fixed order of zero-based coordinates. Affine parts have their carriers in the finite vector space over ZMod p.",
+    "nonvacuity": "At every positive dimension the first nonzero coordinate selects a flag cell for each nonzero vector. A vector supported at a chosen index witnesses every indexed cell. The empty family realizes the zero-dimensional case.",
+    "preparer": "site-publication-2d9e64e5754fe251d730b494f41555a79a321611",
+    "reviewer": "site-review-WRnxjyU03-18_77gPKX_AokE9qIil2F5U1Tve3TT-xw",
+    "source_sha256": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b",
+    "target_digest": "5225d05c7fc04c17c8c11d854fcaca810e498ef62170749287464b19358f0033"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arne Heimendahl",
+      "Markus Heinrich",
+      "David Gross"
+    ],
+    "locator": "arXiv:2011.11651v3, §IV B, printed and PDF p. 19, Remark 4, the conjectural paragraph following Eq. (55) and measurement steps (i)–(iii). Use the finite sum in Eq. (57). See Lemma 10, pp. 15–17, for the affine partitions and §II A, pp. 2–3, for prime field dimension.",
+    "path": "README.md",
+    "prior_credit": "Heimendahl, Heinrich and Gross reduce the overlap estimate to a sum of squared part sizes in Eq. (55) and conjecture optimality of the proposed coordinate measurement. The cells here follow its first nonzero outcome. With the paper’s zero-based index i, this leaves n − 1 − i free coordinates. Eq. (57) supplies the finite sum. The cited TrureTuring declaration proves the combinatorial statement over all affine partitions and includes n = 0 as the empty case.",
+    "revision": "2d9e64e5754fe251d730b494f41555a79a321611",
+    "sha256": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b"
+  },
+  "source_digest": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b",
+  "sources": {
+    "README.md": {
+      "sha256": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic\nimport Mathlib.FieldTheory.Finiteness\nimport Mathlib.Algebra.Field.ZMod\n\nopen scoped BigOperators\n\n/-- Nonempty affine parts, disjoint from one another, covering exactly the nonzero vectors. -/\ndef HeimendahlHeinrichGrossFlag.isAffinePartition (p n : ℕ) [Fact p.Prime]\n    (parts : Finset (AffineSubspace (ZMod p) (Fin n → ZMod p))) : Prop :=\n  (∀ k ∈ parts, (k : Set (Fin n → ZMod p)).Nonempty) ∧\n  (∀ k ∈ parts, ∀ l ∈ parts, k ≠ l →\n    Disjoint (k : Set (Fin n → ZMod p)) (l : Set (Fin n → ZMod p))) ∧\n  ∀ v : Fin n → ZMod p, v ≠ 0 ↔ ∃ k ∈ parts, v ∈ k\n\n/-- The objective in the affine partition problem. -/\nnoncomputable def HeimendahlHeinrichGrossFlag.sqSum {p n : ℕ} [Fact p.Prime]\n    (parts : Finset (AffineSubspace (ZMod p) (Fin n → ZMod p))) : ℕ :=\n  ∑ k ∈ parts, Nat.card k ^ 2\n\n/-- A coordinate cell with all earlier coordinates zero. -/\ndef HeimendahlHeinrichGrossFlag.flagCell (p n : ℕ) [Fact p.Prime] (i : Fin n) (x : ZMod p) :\n    AffineSubspace (ZMod p) (Fin n → ZMod p) where\n  carrier := {v | (∀ j < i, v j = 0) ∧ v i = x}\n  smul_vsub_vadd_mem' c a b d ha hb hd := by\n    constructor\n    · intro j hj\n      change c * (a j - b j) + d j = 0\n      rw [ha.1 j hj, hb.1 j hj, hd.1 j hj]\n      simp\n    · change c * (a i - b i) + d i = x\n      rw [ha.2, hb.2, hd.2]\n      simp\n\n/-- All flag cells with nonzero distinguished coordinate. -/\nnoncomputable def HeimendahlHeinrichGrossFlag.flagPartition (p n : ℕ) [Fact p.Prime] :\n    Finset (AffineSubspace (ZMod p) (Fin n → ZMod p)) := by\n  classical\n  exact Finset.univ.image\n    (fun a : Fin n × {x : ZMod p // x ≠ 0} => HeimendahlHeinrichGrossFlag.flagCell p n a.1 a.2.1)\n\n/-- The value of the flag partition, with dimensions in increasing order. -/\ndef HeimendahlHeinrichGrossFlag.flagValue (p n : ℕ) : ℕ := ∑ k ∈ Finset.range n, (p - 1) * p ^ (2 * k)\n\n/-- The flag partition attains the maximum over every affine partition of the punctured space. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime] (n : ℕ),\n    HeimendahlHeinrichGrossFlag.isAffinePartition p n (HeimendahlHeinrichGrossFlag.flagPartition p n) ∧\n    HeimendahlHeinrichGrossFlag.sqSum (HeimendahlHeinrichGrossFlag.flagPartition p n) = HeimendahlHeinrichGrossFlag.flagValue p n ∧\n    ∀ parts, HeimendahlHeinrichGrossFlag.isAffinePartition p n parts → HeimendahlHeinrichGrossFlag.sqSum parts ≤ HeimendahlHeinrichGrossFlag.flagValue p n\n",
+    "state": "preparing",
+    "target_digest": "5225d05c7fc04c17c8c11d854fcaca810e498ef62170749287464b19358f0033"
+  },
+  "target_id": "proposition"
+}
