@@ -24,6 +24,30 @@
           "value": "该猜想给出达到各块大小平方和最大值的具体分划。这个最大值控制式 (55) 中由稳定子测量产生的仿射分划的分子。"
         }
       },
+      "review": {
+        "boundary_cases": "With no coordinates there is a unique zero vector and the punctured space is empty. Both the family of flag cells and the sum are empty. At n = 1 all flag cells have one element.",
+        "correspondence": {
+          "conclusion": "The three Lean obligations assert validity of the flag family, equality of its score with the finite sum, and the upper bound for every valid affine partition.",
+          "correspondence": "The least nonzero coordinate implements the measured nonzero outcome. With zero-based i there are n−1−i free coordinates, in agreement with the finite sum in Eq. (57). The inequality to flagValue is equivalent to the displayed inequality to the flag score by the attained equality.",
+          "definitions": "The target represents the prime-field space as Fin n → ZMod p, the sets as affine subspace carriers, and the family as a Finset. The score sums squares of carrier cardinalities.",
+          "hypotheses": "Primality, a natural dimension and the nonempty, pairwise disjoint, exact covering conditions match the frozen assumptions. The selected family is indexed by a coordinate and a nonzero element.",
+          "reviewer": "site-review-WRnxjyU03-18_77gPKX_AokE9qIil2F5U1Tve3TT-xw",
+          "scope": "The archive quantifies over all affine partitions, so its bound applies in particular to the tree-structured subclass described in Remark 3. The zero-dimensional empty case is combinatorial. The paper’s normalized overlap is used for positive dimension.",
+          "source_statement": "The frozen README asks for the flag partition, its exact squared-cardinality score and a universal upper bound. Its source is Remark 4 after Eq. (55), including the measurement procedure and the finite sum of Eq. (57)."
+        },
+        "dependencies": "The frozen target imports Mathlib affine subspaces, finite field finiteness and ZMod. Paper provenance is checked against §II A, Lemma 10 and Remarks 3–4. The proof reference is the fixed TrureTuring result with the same claim.",
+        "domains": "Every natural prime p and natural dimension n are included. Fin n provides a fixed order of zero-based coordinates. Affine parts have their carriers in the finite vector space over ZMod p.",
+        "evidence": {
+          "audit_sha256": "50f42a89f7e3f8eb6dfd0019fef279747b442854ab110e41c961829da8103a23",
+          "owner_pull_request": 1,
+          "proposal_sha256": "080e817f3dbd81fa8f3e0fc15749ea9029917480f6818c259b42f59c591c007e"
+        },
+        "nonvacuity": "At every positive dimension the first nonzero coordinate selects a flag cell for each nonzero vector. A vector supported at a chosen index witnesses every indexed cell. The empty family realizes the zero-dimensional case.",
+        "preparer": "site-publication-2d9e64e5754fe251d730b494f41555a79a321611",
+        "reviewer": "site-review-WRnxjyU03-18_77gPKX_AokE9qIil2F5U1Tve3TT-xw",
+        "source_sha256": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b",
+        "target_digest": "5225d05c7fc04c17c8c11d854fcaca810e498ef62170749287464b19358f0033"
+      },
       "source": {
         "authors": [
           "Arne Heimendahl",
@@ -36,7 +60,7 @@
         "revision": "2d9e64e5754fe251d730b494f41555a79a321611",
         "sha256": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5225d05c7fc04c17c8c11d854fcaca810e498ef62170749287464b19358f0033"
     }
   }

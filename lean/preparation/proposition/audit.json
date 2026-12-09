@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Prime 2 is included. Fin 0 has no coordinate indices, and the associated function space consists of the zero vector.",
+      "clause": "prime-field-and-indices",
+      "conclusion": "The same p and n bind the flag partition, its score equality and the bound for an arbitrary partition.",
+      "definitions": "For prime p the residue field ZMod p is the field of p elements, and a function Fin n → ZMod p is an n-coordinate vector.",
+      "dependencies": "The target uses Mathlib’s prime ZMod field and finite index types. The paper adopts a prime qudit dimension d in §II A.",
+      "hypotheses": "Fact p.Prime supplies primality throughout the proposition, and n : ℕ expresses the frozen nonnegative dimension.",
+      "nonvacuity": "The prime assumption has concrete instances such as p = 2, and each natural n is admitted.",
+      "quantifiers": "The proposition ranges over every natural prime p and every natural n, with coordinate indices in Fin n.",
+      "scope_and_credit": "Heimendahl, Heinrich and Gross supply the prime-field setting. The archived combinatorial reading includes n = 0 explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0, the sole vector is zero. Exact coverage and the nonempty condition then force the part family to be empty.",
+      "clause": "affine-partition",
+      "conclusion": "The predicate imposes exactly a disjoint partition of the punctured vector space into nonempty affine subspaces.",
+      "definitions": "A Finset of AffineSubspace values represents a finite family, and the predicate uses the carrier of each affine subspace.",
+      "dependencies": "Lemma 10, Eq. (36), supplies the affine-partition representation, and Mathlib supplies affine carriers and disjointness.",
+      "hypotheses": "Each member is nonempty, distinct members are disjoint, and membership in some member is equivalent to being nonzero.",
+      "nonvacuity": "Singletons indexed by the nonzero vectors give a family satisfying the partition conditions whenever n is positive.",
+      "quantifiers": "The predicate quantifies over every member, every pair of distinct members, and every vector of the ambient type.",
+      "scope_and_credit": "Remark 3 identifies extra tree constraints on partitions from stabiliser operations. The archive bounds all affine partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each singleton contributes one. An empty partition contributes zero by the finite sum convention.",
+      "clause": "squared-cardinality",
+      "conclusion": "The natural-valued score is the sum of squared individual cardinalities, the numerator in the last term of Eq. (55).",
+      "definitions": "Nat.card on an affine subspace uses the cardinality of its carrier, and the term Nat.card k ^ 2 squares that count.",
+      "dependencies": "The input is a Finset of affine subspaces. Eq. (55) supplies the squared-cardinality numerator for positive n.",
+      "hypotheses": "The objective is defined on finite families in the same prime-field ambient space used by the partition predicate.",
+      "nonvacuity": "For a positive dimension, a singleton partition contains nonempty parts with positive scores.",
+      "quantifiers": "The finite sum ranges over each member of the given finite family exactly once.",
+      "scope_and_credit": "The paper gives a bound on the quantum overlap. The frozen score is its combinatorial numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 the earlier-coordinate condition is vacuous. At i = n−1 no entries are free. For n = 0 the family is empty.",
+      "clause": "first-nonzero-cell-family",
+      "conclusion": "The formula fixes the first nonzero entry and leaves the n−1−i following entries free.",
+      "definitions": "The carrier sets coordinate i to x and every coordinate before it to zero. The image collects all such cells.",
+      "dependencies": "Remark 4 steps (i)–(ii) determine these cells. Eq. (56) has an inconsistent zero-based free-coordinate count.",
+      "hypotheses": "The defining family restricts x to the nonzero subtype and keeps the ambient coordinate values in the same field.",
+      "nonvacuity": "For every allowed pair (i,x), a vector supported at i with entry x belongs to the cell.",
+      "quantifiers": "Every i in Fin n and every nonzero x in the prime field indexes a cell. Every j in Fin n below i is tested.",
+      "scope_and_credit": "The cell construction follows the measurement procedure of Heimendahl, Heinrich and Gross and the fixed archived reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the unique vector is zero, so the required affine partition is empty.",
+      "clause": "flag-is-affine-partition",
+      "conclusion": "The flag cells are nonempty and pairwise disjoint, and they cover exactly the nonzero vectors.",
+      "definitions": "The designated family is the finite image of the flag-cell map on all index and nonzero value pairs.",
+      "dependencies": "The first nonzero outcome from Remark 4 determines the combinatorial cover. The upstream theorem includes this first conjunct.",
+      "hypotheses": "The definition restricts each cell’s distinguished coordinate to a nonzero value. No choices of partitions are assumed.",
+      "nonvacuity": "Every nonzero vector has a least nonzero index and belongs to the cell labelled by that index and coordinate value.",
+      "quantifiers": "For every prime p and natural n, the first conjunct asserts the partition predicate for the particular flag family.",
+      "scope_and_credit": "The all-zero measurement branch in Remark 4 does not index a part of the punctured space. The fixed Lean claim proves this partition obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both sums are empty and equal zero. At n = 1 every part is a singleton and the score is p−1.",
+      "clause": "flag-attains-stated-value",
+      "conclusion": "The flag score equals the stated finite sum. The exponent 2k reflects the square of a part of cardinality p^k.",
+      "definitions": "Finset.range n represents the finite index range, and flagValue adds (p−1) times p raised to 2k for each k.",
+      "dependencies": "Remark 4 supplies the coordinate procedure and the finite sum term of Eq. (57). The frozen and fixed Lean claims share this equality.",
+      "hypotheses": "For each coordinate index i there are p−1 nonzero choices of x. Every resulting cell has p^(n−1−i) elements.",
+      "nonvacuity": "The flag family exists for each prime and dimension, so the equality certifies an attainable value.",
+      "quantifiers": "The equality is asserted for every prime p and natural n. The summation index k ranges over 0 through n−1.",
+      "scope_and_credit": "The fixed statement uses the finite sum in Eq. (57). The printed closed form and the normalized asymptotic expression are outside its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 valid families are empty and the bound is zero. The bound also covers the singleton partition at n = 1.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The implication gives sqSum parts ≤ flagValue p n. With attainment this proves the frozen maximum in the positive direction.",
+      "definitions": "The bound compares the score sqSum of the family with flagValue. The adjacent equality identifies flagValue with the flag score.",
+      "dependencies": "Lemma 10 and Remark 4 motivate the objective. The frozen upper bound has the same form as the third conjunct of the fixed upstream claim.",
+      "hypotheses": "The sole premise on an arbitrary family is the full affine partition predicate on the punctured space.",
+      "nonvacuity": "The flag family itself satisfies the predicate and attains equality, giving an admissible witness for every p and n.",
+      "quantifiers": "For fixed prime p and natural n, every finite family of affine subspaces satisfying the partition predicate is quantified.",
+      "scope_and_credit": "The universal statement covers the more restricted tree-structured families of Remark 3. The authors pose the operational conjecture, and TrureTuring proves the archived combinatorial statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "080e817f3dbd81fa8f3e0fc15749ea9029917480f6818c259b42f59c591c007e",
+  "repository": "lean4human/L4H-20261209-192204-76D0-HeimendahlHeinrichGrossAffineFlagMaximum",
+  "reviewer_operation": "site-review-WRnxjyU03-18_77gPKX_AokE9qIil2F5U1Tve3TT-xw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README binds the prime-field ambient space, natural dimension, exact partition predicate, squared-cardinality objective and first-nonzero-coordinate cells. The three result clauses account for validity of the designated flag family, its score equality with the finite sum of Eq. (57) and the upper bound for every affine partition. The zero-dimensional empty case is included. This is the scope registered by the TrureTuring archive for Remark 4. The paper’s tree restriction and normalized overlap belong to its operational motivation.",
+  "source_digest": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b",
+  "target_id": "proposition"
+}
