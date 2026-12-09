@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192204-76D0-HeimendahlHeinrichGrossAffineFlagMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $V=\\mathbb F_p^n$. An affine partition of $V\\setminus\\{0\\}$ is a finite family $\\mathcal K$ of nonempty affine subspaces of $V$ that are pairwise disjoint and whose union is $V\\setminus\\{0\\}$. Its score is $Q(\\mathcal K)=\\sum_{K\\in\\mathcal K}|K|^2$.\n\nFor $0\\le i<n$ and $x\\in\\mathbb F_p\\setminus\\{0\\}$, let $K_{i,x}=\\{v\\in V: v_j=0\\ \\text{for all }0\\le j<i,\\ v_i=x\\}$. Write $\\mathcal K_{\\mathrm{flag}}$ for the family of these cells.\n\nProve that $\\mathcal K_{\\mathrm{flag}}$ is an affine partition of $V\\setminus\\{0\\}$ and that for every affine partition $\\mathcal K$ of $V\\setminus\\{0\\}$,\n\n$$Q(\\mathcal K)\\le Q(\\mathcal K_{\\mathrm{flag}})=\\sum_{k=0}^{n-1}(p-1)p^{2k}.$$",
+          "title": "Heimendahl–Heinrich–Gross Remark 4 conjecture on affine flag partitions",
+          "value": "The conjecture identifies a partition that attains the largest possible sum of squared part sizes. This maximum bounds the numerator of Eq. (55) for the partitions arising from stabiliser measurements."
+        },
+        "zh": {
+          "statement": "令 $V=\\mathbb F_p^n$。$V\\setminus\\{0\\}$ 的仿射分划是由 $V$ 的非空仿射子空间组成的有限族 $\\mathcal K$，各部分两两不交，且并集恰为 $V\\setminus\\{0\\}$。定义平方和 $Q(\\mathcal K)=\\sum_{K\\in\\mathcal K}|K|^2$。\n\n对 $0\\le i<n$ 和 $x\\in\\mathbb F_p\\setminus\\{0\\}$，令 $K_{i,x}=\\{v\\in V: v_j=0\\ \\text{对所有 }0\\le j<i,\\ v_i=x\\}$。将这些块组成的族记为 $\\mathcal K_{\\mathrm{flag}}$。\n\n证明 $\\mathcal K_{\\mathrm{flag}}$ 是 $V\\setminus\\{0\\}$ 的仿射分划，且对 $V\\setminus\\{0\\}$ 的任意仿射分划 $\\mathcal K$ 都有\n\n$$Q(\\mathcal K)\\le Q(\\mathcal K_{\\mathrm{flag}})=\\sum_{k=0}^{n-1}(p-1)p^{2k}.$$",
+          "title": "Heimendahl–Heinrich–Gross 关于仿射旗标分划的 Remark 4 猜想",
+          "value": "该猜想给出达到各块大小平方和最大值的具体分划。这个最大值控制式 (55) 中由稳定子测量产生的仿射分划的分子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arne Heimendahl",
+          "Markus Heinrich",
+          "David Gross"
+        ],
+        "locator": "arXiv:2011.11651v3, §IV B, printed and PDF p. 19, Remark 4, the conjectural paragraph following Eq. (55) and measurement steps (i)–(iii). Use the finite sum in Eq. (57). See Lemma 10, pp. 15–17, for the affine partitions and §II A, pp. 2–3, for prime field dimension.",
+        "path": "README.md",
+        "prior_credit": "Heimendahl, Heinrich and Gross reduce the overlap estimate to a sum of squared part sizes in Eq. (55) and conjecture optimality of the proposed coordinate measurement. The cells here follow its first nonzero outcome. With the paper’s zero-based index i, this leaves n − 1 − i free coordinates. Eq. (57) supplies the finite sum. The cited TrureTuring declaration proves the combinatorial statement over all affine partitions and includes n = 0 as the empty case.",
+        "revision": "2d9e64e5754fe251d730b494f41555a79a321611",
+        "sha256": "98416bde8534c0f04f352411d7db8d605b22293b5307bf60008ac69d17131c6b"
+      },
+      "state": "preparing",
+      "target_digest": "5225d05c7fc04c17c8c11d854fcaca810e498ef62170749287464b19358f0033"
+    }
+  }
 }
